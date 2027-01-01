@@ -1,0 +1,119 @@
+/* The original frosted board and its outer glass frame. The frame is decorative
+   so it cannot change the hit target or shrink the grid on a phone. */
+#boardbox {
+  --rim: min(15px, calc(var(--g) * .46));
+  --curve: clamp(10px, calc(var(--b) * .038), 18px);
+  border-radius: var(--curve);
+  background: rgba(246,251,255,.03);
+  -webkit-backdrop-filter: blur(26px) saturate(1.38) brightness(1.01);
+  backdrop-filter: blur(26px) saturate(1.38) brightness(1.01);
+  box-shadow:
+    0 30px 70px -30px rgba(0,0,0,.72),
+    0 10px 26px -16px rgba(0,0,0,.55),
+    0 0 0 1px rgba(8,14,22,.34),
+    inset 0 0 0 1px rgba(255,255,255,.12),
+    inset 0 2px 0 rgba(255,255,255,.18),
+    inset 0 -1px 0 rgba(255,255,255,.08),
+    inset 0 -26px 44px -30px rgba(255,255,255,.14);
+}
+#boardbox::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: var(--curve);
+  outline: 1px solid rgba(255,255,255,.21);
+  outline-offset: var(--rim);
+  box-shadow: 0 0 0 var(--rim) rgba(245,249,255,.045),0 34px 80px -44px rgba(0,0,0,.9),inset 0 1px 0 rgba(255,255,255,.14);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  #boardbox {background: rgba(216,226,239,.65)}
+}
+
+/* One continuous material for the controls, overlays and sidebar.  As with
+   the original board, the tint comes from the scene behind each surface. */
+:root {
+  --sub: #ebeff5;
+  --cream: #fff7e4;
+  --line: rgba(255,255,255,.22);
+  --gold: #ffe09b;
+  --frost: blur(32px) saturate(1.55) brightness(1.03);
+  --frost-base: rgba(9,13,19,.43);
+  --frost-sheen: linear-gradient(158deg,rgba(255,255,255,.12),rgba(255,255,255,.015) 48%,rgba(255,255,255,.06));
+  --frost-edge: 0 25px 55px -33px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.055);
+  --pane: linear-gradient(155deg,rgba(255,255,255,.135),rgba(255,255,255,.025) 56%,rgba(255,255,255,.08));
+}
+.glass, #modes, .utilities .round, #sheet, #aim, #replaybar, #toast,
+.phone #actions button, .strip #actions button {
+  border: 1px solid var(--line);
+  background: var(--grain,none),var(--frost-sheen),var(--frost-base);
+  -webkit-backdrop-filter: var(--frost);
+  backdrop-filter: var(--frost);
+  box-shadow: var(--frost-edge);
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(6,10,20,.56);
+}
+.glass, #modes, #sheet, .utilities .round {background-size:100px 100px,100% 100%,auto}
+.duel {--frost-base:rgba(10,14,23,.42)}
+.avatar {background:#ffffff12;border-color:rgba(255,255,255,.54)}
+.avatar .stone {box-shadow:0 0 0 2px #20222b9e,0 3px 7px #0a0d1b6b}
+.current .avatar {border-color:var(--gold);box-shadow:0 0 0 3px #ffebae18,0 0 23px #ffcf7340}
+.current.thinking .avatar::before {
+  content:'';position:absolute;inset:-7px;pointer-events:none;
+  border:2px solid transparent;border-radius:50%;
+  border-top-color:var(--gold);border-right-color:rgba(255,225,157,.39);
+  animation:search-spin 1s linear infinite;
+}
+@keyframes search-spin{to{transform:rotate(360deg)}}
+.brand {text-shadow:0 2px 12px #0c101c8f,0 1px 4px #080c18c2}
+.brand svg{filter:drop-shadow(0 2px 5px #23170870)}
+.utilities .round, #modes, .phone #actions button, .strip #actions button {
+  --frost:blur(21px) saturate(1.48);
+  --frost-base:rgba(8,13,23,.46);
+}
+#modes button,.links button,.links .icon,.engineLine,.roles,.label,.multi button,#sheet p {color:#f6f8fe}
+.links .icon,.engineLine .icon {color:#fff1cf}
+.glass button,.utilities .round,#modes button,#sheet button {text-shadow:inherit}
+.engineLine,.multi,.summary {
+  background:linear-gradient(155deg,rgba(12,15,21,.24),rgba(17,19,30,.13));
+  border:1px solid #ffffff26;
+  box-shadow:inset 0 1px 4px #080d1a21;
+}
+#controls #actions button:not(.primary),#sheet .btn:not(.primary),
+#sheet .close {
+  background:var(--pane),rgba(249,252,255,.045);
+  border:1px solid #ffffff36;box-shadow:inset 0 1px #ffffff1f,0 3px 9px #0309210b;
+}
+#sheet .multi button[aria-pressed=true],#sheet .modeRow button[aria-pressed=true]{
+  background:linear-gradient(140deg,#ffecbc36,#ffc6731f);
+  color:var(--gold);box-shadow:inset 0 0 0 1px #ffe5a683,0 2px 6px #0001;
+}
+#game #modes button[aria-pressed=true],#game #actions button.primary,#sheet button.primary{
+  background:linear-gradient(160deg,rgba(255,240,197,.91),rgba(255,210,126,.83));
+  color:#382617;text-shadow:0 1px 1px #fff2;
+  box-shadow:inset 0 1px 1px #fff9debf,inset 0 -1px 2px #e0ac5147,0 3px 10px #482a101f;
+  border:1px solid #ffefc5aa;
+}
+#game #modes button[aria-pressed=true]{border:0}
+.phone #actions button:disabled,.strip #actions button:disabled{color:#ffffff9c}
+#aim,#toast,#replaybar {--frost-base:rgba(11,14,23,.65)}
+#shade{background:rgba(3,6,13,.27);backdrop-filter:none;-webkit-backdrop-filter:none}
+#sheet{--frost-base:rgba(11,15,25,.59);--frost:blur(36px) saturate(1.45);scrollbar-color:#fff4 transparent}
+.wallPreview #sheet{background:var(--frost-sheen),rgba(12,16,23,.45)}
+.wallPreview #shade{background:transparent}
+@media(hover:hover){
+  #game button:not(:disabled):hover,#sheet button:not(:disabled):hover{
+    filter:brightness(1.09);border-color:#fff9;
+  }
+  #controls #actions button:not(:disabled,.primary):hover,#sheet .btn:not(.primary):hover,.utilities .round:hover{background-color:#fff2}
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,#modes,.utilities .round,#sheet,#aim,#toast,.phone #actions button,.strip #actions button{--frost-base:rgba(20,25,38,.8)}
+}
+#boardbox #aim {white-space:nowrap}
+.undoBadge{padding:2px 5px;min-width:1.6em;background:#ffffff20;border-radius:12px;font-size:12px;color:inherit;font-variant-numeric:tabular-nums}
+.phone .hasUndos .icon,.strip .hasUndos .icon{display:none}
+.phone #actions .hasUndos,.strip #actions .hasUndos{gap:3px}
+.tiny #actions .undoBadge,.strip #actions .undoBadge{font-size:10px;padding:2px 3px}
+@media(max-width:365px){.undoBadge{font-size:10px;padding:2px 3px}}

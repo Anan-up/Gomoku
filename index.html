@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1d43">
+<title>星岛五子棋</title>
+<link rel="icon" href="./cat1.webp">
+<link rel="stylesheet" href="./game.css">
+<link rel="stylesheet" href="./glass.css">
+<script>
+if (location.protocol==='https:' || location.protocol==='http:') {
+  const sdk=document.createElement('script');
+  sdk.id='toy-sdk'; sdk.async=true;
+  sdk.src='https://s1.hdslb.com/bfs/seed/toy/app/sdk/toy-sdk.js';
+  document.head.appendChild(sdk);
+}
+</script>
+</head>
+<body>
+<div id="scenery" aria-hidden="true">
+  <div id="still"></div>
+  <video id="wallVideo" muted loop playsinline webkit-playsinline preload="none" disablepictureinpicture disableremoteplayback></video>
+  <div id="veil"></div>
+</div><div id="stars" aria-hidden="true"></div>
+<div class="safe">
+<div id="space">
+<main id="game">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 58 54" fill="none" aria-hidden="true"><path d="M34 6A21 21 0 1 0 49 33 20 20 0 0 1 34 6" fill="#ffda79"/>
+        <path d="M13 24C-21 57 44 24 52 14C60 7 51 9 48 10" stroke="#fff0c5" stroke-width="2.3" stroke-linecap="round"/>
+        <path fill="#ffe9a0" d="M40 0Q41 10 50 11Q41 13 40 22Q38 13 30 11Q38 10 40 0M52 24Q53 29 58 30Q53 31 52 36Q51 31 46 30Q51 29 52 24"/>
+      </svg>
+      <h1>星岛五子棋</h1>
+    </div>
+    <nav id="modes" aria-label="游戏模式"></nav>
+    <div class="utilities">
+      <button aria-label="音效" data-action="sound" class="round" id="sound"></button>
+      <button aria-label="更换壁纸" title="更换壁纸" data-action="theme" class="round" data-icon="image"></button>
+      <button aria-label="更多设置" title="更多设置" data-action="menu" class="round" data-icon="settings"></button>
+      <button aria-label="玩法说明" title="玩法说明" data-action="help" class="round" data-icon="help"></button>
+    </div>
+  </header>
+  <section class="boardbox" id="boardbox">
+    <canvas id="board" tabindex="0" role="application" aria-label="15 路棋盘，可用方向键移动，回车或空格落子"></canvas>
+    <div id="aim" hidden></div>
+    <div id="replaybar" hidden></div>
+  </section>
+  <aside id="sidebar">
+    <section class="glass duel" id="duel">
+      <div class="players" id="players"></div>
+      <div class="status" aria-live="polite">
+        <strong id="turn"></strong>
+        <span id="count"></span>
+      </div>
+    </section>
+    <section id="controls" class="glass">
+      <div id="options"></div>
+      <div id="actions"></div>
+    </section>
+    <div class="links glass" id="links"></div>
+  </aside>
+</main>
+</div>
+</div>
+<div id="shade" hidden><section id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle"></section></div>
+<div id="toast" role="status" hidden></div>
+<audio id="bgm" src="./assets/bgm.mp3" preload="none" loop playsinline></audio>
+<audio id="undoSfx" src="./assets/audio/undo.mp3" preload="auto" playsinline></audio>
+<audio id="sfx" src="./assets/audio/end-laugh.mp3" preload="auto" playsinline></audio>
+<script src="./toy.js"></script>
+<script src="./engine.js"></script>
+<script src="./brain.js"></script>
+<script src="./board.js"></script>
+<script src="./wallpaper.js"></script>
+<script src="./game.js"></script>
+</body></html>
